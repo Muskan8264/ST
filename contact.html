@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SK Catering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+    <a href="index.html">
+    <img src="image/ss.png" alt="SK Catering Logo">
+    </a>
+</div>
+    <nav>
+     <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="contact-heading">
+    <h1>Contact Us</h1>
+    <p>Let's Make Your Celebration Special!</p>
+</section>
+
+<section class="contact-section">
+
+    <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p>Have an event coming up? Contact SK Catering for delicious food and quality service.</p>
+
+        <div class="info-box">
+            <h3>Phone</h3>
+            <p>+91 8360345358</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Email</h3>
+            <p>raniusha7573@gmail.com</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Location</h3>
+            <p>Your Barnala, Punjab, India</p>
+        </div>
+    </div>
+
+
+    <div class="booking-form">
+        <h2>Book Your Event</h2>
+
+        <form id="bookingForm">
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter phone number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label for="event">Event Type</label>
+            <select id="event" required>
+                <option value="">Select Event</option>
+                <option>Wedding</option>
+                <option>Birthday Party</option>
+                <option>Corporate Event</option>
+                <option>Family Function</option>
+                <option>Other</option>
+            </select>
+
+            <label for="date">Event Date</label>
+            <input type="date" id="date" required>
+
+            <label for="guests">Number of Guests</label>
+            <input type="number" id="guests" min="1"
+                   placeholder="Enter number of guests" required>
+
+            <label for="message">Additional Details</label>
+            <textarea id="message" rows="4"
+                      placeholder="Tell us about your requirements"></textarea>
+
+            <button type="submit" class="contact-btn">
+                Send Enquiry on WhatsApp
+            </button>
+
+        </form>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 SK Catering. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const eventType = document.getElementById("event").value;
+    const date = document.getElementById("date").value;
+    const guests = document.getElementById("guests").value;
+    const message = document.getElementById("message").value;
+
+    const whatsappNumber = "918360345358";
+
+    const enquiry =
+        "Hello SK Catering!" +
+        "\n\nI want to book your catering service." +
+        "\nName: " + name +
+        "\nPhone: " + phone +
+        "\nEvent: " + eventType +
+        "\nDate: " + date +
+        "\nGuests: " + guests +
+        "\nDetails: " + message;
+
+    const whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(enquiry);
+
+    window.open(whatsappURL, "_blank");
+
+}
+);
+</script>
+
+</body>
+</html>
